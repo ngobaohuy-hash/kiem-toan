@@ -21,24 +21,37 @@ st.markdown("""
 <style>
     /* Styling cho thẻ tổng quan (KPI) */
     .kpi-card {
-        background: rgba(255, 255, 255, 0.05);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
         border-radius: 12px;
         padding: 20px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
         text-align: center;
         transition: transform 0.3s ease;
     }
     .kpi-card:hover {
         transform: translateY(-5px);
-        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .kpi-card.blue {
+        background: rgba(99, 102, 241, 0.08);
+        border: 1px solid rgba(99, 102, 241, 0.25);
+    }
+    .kpi-card.green {
+        background: rgba(16, 185, 129, 0.08);
+        border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+    .kpi-card.warning {
+        background: rgba(245, 158, 11, 0.08);
+        border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+    .kpi-card.danger {
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.3);
     }
     .kpi-title {
         font-size: 14px;
-        color: #94A3B8;
-        font-weight: 500;
+        color: #64748B;
+        font-weight: 600;
         margin-bottom: 8px;
         text-transform: uppercase;
         letter-spacing: 1px;
@@ -46,17 +59,17 @@ st.markdown("""
     .kpi-value {
         font-size: 28px;
         font-weight: 700;
-        color: #F8FAFC;
+        color: var(--text-color);
     }
     .kpi-value.anomaly {
-        color: #F87171;
+        color: #EA580C;
     }
     .kpi-value.emergency {
-        color: #EF4444;
-        text-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+        color: #DC2626;
+        text-shadow: 0 0 10px rgba(220, 38, 38, 0.15);
     }
     .kpi-value.normal {
-        color: #34D399;
+        color: #059669;
     }
     
     /* Giao diện tiêu đề */
@@ -274,7 +287,7 @@ if raw_data is not None:
         
         with col1:
             st.markdown(f"""
-            <div class="kpi-card">
+            <div class="kpi-card blue">
                 <div class="kpi-title">Tổng số giao dịch</div>
                 <div class="kpi-value">{len(df_result):,}</div>
             </div>
@@ -282,7 +295,7 @@ if raw_data is not None:
             
         with col2:
             st.markdown(f"""
-            <div class="kpi-card">
+            <div class="kpi-card green">
                 <div class="kpi-title">Giao dịch Bình thường</div>
                 <div class="kpi-value normal">{len(df_normal):,}</div>
             </div>
@@ -290,7 +303,7 @@ if raw_data is not None:
             
         with col3:
             st.markdown(f"""
-            <div class="kpi-card">
+            <div class="kpi-card warning">
                 <div class="kpi-title">Tổng số Bất thường</div>
                 <div class="kpi-value anomaly">{len(df_anomaly):,} ({len(df_anomaly)/len(df_result)*100:.2f}%)</div>
             </div>
@@ -298,7 +311,7 @@ if raw_data is not None:
             
         with col4:
             st.markdown(f"""
-            <div class="kpi-card">
+            <div class="kpi-card danger">
                 <div class="kpi-title">Mức độ Khẩn cấp (20%)</div>
                 <div class="kpi-value emergency">{len(df_emergency):,}</div>
             </div>
