@@ -344,14 +344,20 @@ if raw_data is not None:
             st.plotly_chart(fig_hour, use_container_width=True)
             
         with col_chart2:
-            st.markdown("### 📉 Phân phối điểm Anomaly Score")
-            fig_dist = px.histogram(
-                df_result, 
-                x="anomaly_score", 
-                color="is_anomaly",
-                color_discrete_map={False: "#34D399", True: "#F87171"},
-                labels={"anomaly_score": "Điểm Anomaly Score (Điểm thấp = Bất thường)", "count": "Số lượng", "is_anomaly": "Bất thường"},
-                nbins=100,
+            st.markdown("### 🍰 Tỷ lệ giao dịch bất thường (Anomaly Proportion)")
+            
+            # Đếm số lượng giao dịch theo trạng thái
+            anomaly_dist = df_result['is_anomaly'].value_counts().reset_index()
+            anomaly_dist.columns = ['Trạng thái', 'Số lượng']
+            anomaly_dist['Trạng thái'] = anomaly_dist['Trạng thái'].map({False: 'Bình thường', True: 'Bất thường'})
+            
+            fig_dist = px.pie(
+                anomaly_dist,
+                names='Trạng thái',
+                values='Số lượng',
+                color='Trạng thái',
+                color_discrete_map={'Bình thường': '#059669', 'Bất thường': '#EA580C'},
+                hole=0.4,  # Biến thành donut chart trông hiện đại hơn
                 template="plotly_dark"
             )
             fig_dist.update_layout(
